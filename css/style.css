@@ -1,0 +1,811 @@
+/* =========================================
+   1. GOOGLE FONTS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+
+/* =========================================
+   2. GENERAL SETTINGS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #fff4f5,
+        #fce1e7,
+        #fff0f2
+    );
+
+    color: #704b57;
+}
+
+
+/* =========================================
+   3. FLOATING PETALS
+========================================= */
+
+.floating-petals {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.floating-petal {
+    position: absolute;
+
+    bottom: -30px;
+
+    width: var(--size, 14px);
+    height: calc(var(--size, 14px) * 1.5);
+
+    background: linear-gradient(
+        135deg,
+        #ffdce5,
+        #e99bb1
+    );
+
+    border-radius: 100% 0 100% 0;
+
+    opacity: 0;
+
+    animation: petalDrift var(--duration, 10s) linear infinite;
+
+    animation-delay: var(--delay, 0s);
+
+    filter: drop-shadow(
+        0 2px 3px rgba(190, 110, 135, 0.12)
+    );
+}
+
+
+/* =========================================
+   4. MAIN CONTAINER
+========================================= */
+
+.bouquet-container {
+    position: relative;
+    z-index: 1;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+}
+
+.bouquet-content {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+
+    animation: fadeIn 1.5s ease;
+}
+
+
+/* =========================================
+   5. TEXT CONTENT
+========================================= */
+
+.subtitle {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+
+    color: #bd8295;
+
+    margin-bottom: 15px;
+}
+
+.bouquet-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 55px);
+    font-weight: 400;
+
+    color: #9c6277;
+
+    margin-bottom: 12px;
+}
+
+.description {
+    font-size: 14px;
+    color: #a77c8b;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   6. KH YLLA'S DEDICATION
+========================================= */
+
+.dedication {
+    max-width: 340px;
+
+    margin: 18px auto 0;
+    padding: 0 10px;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-style: italic;
+
+    line-height: 1.9;
+
+    color: #a47787;
+
+    animation: fadeIn 2s ease;
+}
+
+
+/* =========================================
+   7. BOUQUET CONTAINER
+========================================= */
+
+.bouquet {
+    position: relative;
+
+    width: 320px;
+    height: 340px;
+
+    margin: 35px auto 25px;
+
+    animation: gentleFloat 4s ease-in-out infinite;
+}
+
+
+/* =========================================
+   8. FLOWER ARRANGEMENT
+========================================= */
+
+.flowers {
+    position: absolute;
+
+    width: 100%;
+    height: 180px;
+
+    top: 0;
+    left: 0;
+
+    z-index: 5;
+}
+
+.flower {
+    position: absolute;
+
+    width: 75px;
+    height: 75px;
+}
+
+
+/* FLOWER POSITIONS */
+
+.flower-one {
+    top: 35px;
+    left: 30px;
+    transform: scale(0.9);
+}
+
+.flower-two {
+    top: 0;
+    left: 115px;
+    transform: scale(1.1);
+}
+
+.flower-three {
+    top: 35px;
+    right: 25px;
+    transform: scale(0.95);
+}
+
+.flower-four {
+    top: 85px;
+    left: 75px;
+    transform: scale(0.8);
+}
+
+.flower-five {
+    top: 85px;
+    right: 70px;
+    transform: scale(0.85);
+}
+
+
+/* =========================================
+   9. FLOWER PETALS
+========================================= */
+
+.petals {
+    position: absolute;
+    inset: 0;
+
+    animation: flowerSway 4s ease-in-out infinite;
+
+    transform-origin: bottom center;
+}
+
+.petals span {
+    position: absolute;
+
+    width: 29px;
+    height: 38px;
+
+    left: 23px;
+    top: 0;
+
+    background: linear-gradient(
+        135deg,
+        #ffd1dc,
+        #e88eaa
+    );
+
+    border-radius: 50% 50% 45% 45%;
+
+    transform-origin: 50% 100%;
+
+    box-shadow:
+        inset -3px -3px 6px rgba(190, 91, 123, 0.15),
+        0 2px 5px rgba(190, 91, 123, 0.1);
+}
+
+
+/* PETAL POSITIONS */
+
+.petals span:nth-child(1) {
+    transform: rotate(0deg);
+}
+
+.petals span:nth-child(2) {
+    transform: rotate(60deg);
+}
+
+.petals span:nth-child(3) {
+    transform: rotate(120deg);
+}
+
+.petals span:nth-child(4) {
+    transform: rotate(180deg);
+}
+
+.petals span:nth-child(5) {
+    transform: rotate(240deg);
+}
+
+.petals span:nth-child(6) {
+    transform: rotate(300deg);
+}
+
+
+/* FLOWER CENTER */
+
+.flower-center {
+    position: absolute;
+
+    width: 17px;
+    height: 17px;
+
+    top: 29px;
+    left: 29px;
+
+    background: #f5c66c;
+
+    border-radius: 50%;
+
+    border: 3px solid #fff0c5;
+
+    z-index: 3;
+
+    box-shadow: 0 2px 5px rgba(150, 100, 50, 0.15);
+}
+
+
+/* =========================================
+   10. FLOWER STEMS
+========================================= */
+
+.stems {
+    position: absolute;
+
+    width: 100%;
+    height: 220px;
+
+    top: 105px;
+    left: 0;
+
+    z-index: 2;
+}
+
+.stem {
+    position: absolute;
+
+    width: 4px;
+    height: 150px;
+
+    background: linear-gradient(
+        to right,
+        #527b54,
+        #8caf75
+    );
+
+    border-radius: 10px;
+
+    transform-origin: top center;
+}
+
+
+/* LEFT OUTER FLOWER */
+
+.stem-one {
+    top: -33px;
+    left: 67px;
+
+    height: 130px;
+
+    transform: rotate(-38deg);
+}
+
+
+/* TOP CENTER FLOWER */
+
+.stem-two {
+    top: -68px;
+    left: 152px;
+
+    height: 160px;
+
+    transform: rotate(-3deg);
+}
+
+
+/* RIGHT OUTER FLOWER */
+
+.stem-three {
+    top: -33px;
+    left: 257px;
+
+    height: 130px;
+
+    transform: rotate(39deg);
+}
+
+
+/* LOWER LEFT FLOWER */
+
+.stem-four {
+    top: 17px;
+    left: 112px;
+
+    height: 75px;
+
+    transform: rotate(-35deg);
+}
+
+
+/* LOWER RIGHT FLOWER */
+
+.stem-five {
+    top: 17px;
+    left: 212px;
+
+    height: 75px;
+
+    transform: rotate(35deg);
+}
+
+
+/* =========================================
+   11. GREEN LEAVES
+========================================= */
+
+.leaf {
+    position: absolute;
+
+    width: 27px;
+    height: 13px;
+
+    background: linear-gradient(
+        135deg,
+        #a9c58c,
+        #527b54
+    );
+
+    border-radius: 100% 0 100% 0;
+
+    box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+
+/* LEAF POSITIONS */
+
+.leaf-one {
+    top: 50px;
+    left: 90px;
+    transform: rotate(25deg);
+}
+
+.leaf-two {
+    top: 75px;
+    right: 85px;
+    transform: rotate(150deg);
+}
+
+.leaf-three {
+    top: 110px;
+    left: 110px;
+    transform: rotate(10deg);
+}
+
+.leaf-four {
+    top: 125px;
+    right: 105px;
+    transform: rotate(160deg);
+}
+
+
+/* =========================================
+   12. BOUQUET WRAPPING
+========================================= */
+
+.wrapping {
+    position: absolute;
+
+    width: 220px;
+    height: 155px;
+
+    left: 50%;
+    bottom: 0;
+
+    transform: translateX(-50%);
+
+    z-index: 4;
+}
+
+
+/* BACK WRAPPING PAPER */
+
+.wrapper-paper {
+    position: absolute;
+
+    width: 220px;
+    height: 145px;
+
+    bottom: 0;
+
+    background:
+        repeating-linear-gradient(
+            110deg,
+            transparent 0px,
+            rgba(255, 255, 255, 0.12) 2px,
+            transparent 4px
+        ),
+        linear-gradient(
+            120deg,
+            #f8e9dc,
+            #e8cabb,
+            #f5dfd2
+        );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        75% 100%,
+        25% 100%
+    );
+
+    filter: drop-shadow(
+        0 6px 8px rgba(120, 80, 70, 0.15)
+    );
+}
+
+
+/* LEFT FOLDED PAPER EDGE */
+
+.wrapper-paper::before {
+    content: "";
+
+    position: absolute;
+
+    width: 50%;
+    height: 100%;
+
+    left: 0;
+    top: 0;
+
+    background: rgba(255, 255, 255, 0.22);
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        60% 100%,
+        25% 100%
+    );
+}
+
+
+/* RIGHT FOLDED PAPER EDGE */
+
+.wrapper-paper::after {
+    content: "";
+
+    position: absolute;
+
+    width: 50%;
+    height: 100%;
+
+    right: 0;
+    top: 0;
+
+    background: rgba(190, 139, 125, 0.12);
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        75% 100%,
+        40% 100%
+    );
+}
+
+
+/* FRONT WRAPPING PAPER */
+
+.wrapper-front {
+    position: absolute;
+
+    width: 180px;
+    height: 115px;
+
+    left: 20px;
+    bottom: 0;
+
+    background:
+        repeating-linear-gradient(
+            110deg,
+            transparent 0px,
+            rgba(255, 255, 255, 0.12) 2px,
+            transparent 4px
+        ),
+        linear-gradient(
+            120deg,
+            #fff7ef,
+            #f1d9cc,
+            #f9e9df
+        );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        70% 100%,
+        30% 100%
+    );
+
+    border-bottom: 3px solid #dfb7aa;
+
+    box-shadow: inset 0 5px 10px rgba(255, 255, 255, 0.25);
+}
+
+
+/* =========================================
+   13. BOUQUET RIBBON
+========================================= */
+
+.bouquet-ribbon {
+    position: absolute;
+
+    width: 65px;
+    height: 20px;
+
+    left: 50%;
+    bottom: 42px;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        135deg,
+        #e6a2b6,
+        #cf829b
+    );
+
+    border-radius: 5px;
+
+    z-index: 5;
+
+    box-shadow:
+        0 3px 5px rgba(150, 80, 100, 0.15),
+        inset 0 2px 3px rgba(255, 255, 255, 0.25);
+}
+
+
+/* RIBBON LOOPS */
+
+.bouquet-ribbon::before,
+.bouquet-ribbon::after {
+    content: "";
+
+    position: absolute;
+
+    top: 5px;
+
+    width: 38px;
+    height: 34px;
+
+    background: linear-gradient(
+        135deg,
+        #f0b5c5,
+        #d98da5
+    );
+
+    z-index: -1;
+}
+
+.bouquet-ribbon::before {
+    left: -27px;
+
+    clip-path: polygon(
+        100% 0,
+        100% 100%,
+        0 75%,
+        20% 20%
+    );
+}
+
+.bouquet-ribbon::after {
+    right: -27px;
+
+    clip-path: polygon(
+        0 0,
+        100% 20%,
+        80% 75%,
+        0 100%
+    );
+}
+
+
+/* =========================================
+   14. MUSIC BUTTON
+========================================= */
+
+.music-container {
+    margin-top: 20px;
+}
+
+#music-button {
+    padding: 13px 28px;
+
+    background: #d99bad;
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(174, 105, 132, 0.2);
+
+    transition: all 0.3s ease;
+}
+
+#music-button:hover {
+    background: #c98299;
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(174, 105, 132, 0.3);
+}
+
+
+/* =========================================
+   15. ANIMATIONS
+========================================= */
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes gentleFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+}
+
+
+@keyframes flowerSway {
+
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+
+}
+
+
+/* FLOATING PETAL ANIMATION */
+
+@keyframes petalDrift {
+
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.75;
+    }
+
+    50% {
+        transform: translate3d(var(--drift, 40px), -50vh, 0) rotate(180deg);
+        opacity: 0.65;
+    }
+
+    90% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translate3d(calc(var(--drift, 40px) * -0.5), -110vh, 0) rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================================
+   16. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 480px) {
+
+    .bouquet {
+        transform: scale(0.9);
+        margin: 20px auto;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .dedication {
+        font-size: 14px;
+        max-width: 310px;
+    }
+
+}

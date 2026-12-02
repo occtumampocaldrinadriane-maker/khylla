@@ -16,13 +16,18 @@ musicButton.addEventListener('click', async function () {
 
         try {
 
+            backgroundMusic.load();
+
             await backgroundMusic.play();
 
             musicButton.textContent = '♫ Pause Music';
+            musicButton.classList.add('playing');
 
         } catch (error) {
 
             console.error('Music could not play:', error);
+
+            musicButton.textContent = '♫ Music Error';
 
         }
 
@@ -31,8 +36,23 @@ musicButton.addEventListener('click', async function () {
         backgroundMusic.pause();
 
         musicButton.textContent = '♫ Play Music';
+        musicButton.classList.remove('playing');
 
     }
+
+});
+
+backgroundMusic.addEventListener('pause', function () {
+
+    musicButton.textContent = '♫ Play Music';
+    musicButton.classList.remove('playing');
+
+});
+
+backgroundMusic.addEventListener('play', function () {
+
+    musicButton.textContent = '♫ Pause Music';
+    musicButton.classList.add('playing');
 
 });
 
@@ -75,3 +95,71 @@ function createFloatingPetals() {
 }
 
 createFloatingPetals();
+
+
+// =========================================
+// 3. FLOATING BUTTERFLIES
+// =========================================
+
+const butterflyLayer = document.createElement('div');
+
+butterflyLayer.classList.add('butterfly-layer');
+
+document.body.appendChild(butterflyLayer);
+
+
+function createButterflies() {
+
+    const numberOfButterflies = 3;
+
+    for (let i = 0; i < numberOfButterflies; i++) {
+
+        const butterfly = document.createElement('div');
+
+        butterfly.classList.add('butterfly');
+
+        butterfly.innerHTML = `
+            <span class="butterfly-wing left-wing"></span>
+            <span class="butterfly-body"></span>
+            <span class="butterfly-wing right-wing"></span>
+        `;
+
+        const position = 15 + Math.random() * 70;
+        const duration = 15 + Math.random() * 8;
+        const delay = Math.random() * -15;
+
+        butterfly.style.left = `${position}%`;
+        butterfly.style.animationDuration = `${duration}s`;
+        butterfly.style.animationDelay = `${delay}s`;
+
+        butterflyLayer.appendChild(butterfly);
+
+    }
+
+}
+
+createButterflies();
+
+
+// =========================================
+// 4. HIDDEN MESSAGE
+// =========================================
+
+const messageButton = document.getElementById('message-button');
+const hiddenMessage = document.getElementById('hidden-message');
+
+messageButton.addEventListener('click', function () {
+
+    hiddenMessage.classList.toggle('show');
+
+    if (hiddenMessage.classList.contains('show')) {
+
+        messageButton.textContent = '♡ Close the Little Note';
+
+    } else {
+
+        messageButton.textContent = '♡ A Little Note for You';
+
+    }
+
+});
